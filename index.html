@@ -112,7 +112,7 @@ body:has(#story:not(.hidden)) main{padding-top:8px}
 .caption-lines{white-space:pre-wrap;font-size:13px;line-height:1.6;background:#f2f2f7;padding:9px;border-radius:10px;overflow-wrap:anywhere}
 .trash-row{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.trash-row span{min-width:0;overflow-wrap:anywhere}.project-actions{display:flex;gap:8px;align-items:center;margin-top:8px}.project-actions .primary{flex:1}.project-actions .danger{flex:none}.project-actions button{font-size:14px}
 </style></head><body><header><div><small>Ateliê de animação</small><h1>Histórias Vivas</h1><p class="muted">Studio de produção</p></div></header><main>
-<section id="home"><div class="flex"><h2>Minhas histórias</h2><button class="primary" id="new">+ Nova</button></div><div class="bar"><input id="search" placeholder="Buscar história…" aria-label="Buscar história"><button id="refresh">↻ Atualizar</button><button id="import">Importar JSON</button><input type="file" id="importfile" accept=".json,application/json" hidden></div><p class="muted" id="sync">Carregando biblioteca…</p><div id="library"></div><div id="trash-host"></div></section>
+<section id="home"><div class="flex"><h2>Minhas histórias</h2><button class="primary" id="new">+ Nova</button></div><div class="bar"><input id="search" placeholder="Buscar história…" aria-label="Buscar história"><button id="refresh">↻ Atualizar</button><button id="import">Importar JSON</button><input type="file" id="importfile" accept=".json,application/json" hidden></div><p class="muted" id="sync">Carregando biblioteca…</p><div id="ready-captions" class="card film-panel"></div><div id="library"></div><div id="trash-host"></div></section>
 <section id="editor" class="hidden"><button id="cancel">← Biblioteca</button><div class="card"><h2>Nova história</h2><label for="name">Título</label><input id="name" placeholder="Nome da história"><label for="style">Estilo</label><select id="style"><option>Paper Style Pavo</option><option>Pavo 2D</option><option>Pavo 3D</option><option>Claude Paper Style</option></select><label for="script">Roteiro (opcional)</label><textarea id="script"></textarea><label for="scenes">Prompts das cenas</label><p class="muted">Separe as cenas por uma linha contendo apenas ---</p><textarea id="scenes" placeholder="Prompt da cena 1&#10;---&#10;Prompt da cena 2"></textarea><div class="bar"><button class="primary" id="save">Salvar história</button></div></div></section>
 <section id="story" class="hidden"></section><footer class="muted section">As histórias publicadas têm prioridade. Ao atualizar uma história modificada, a versão anterior com suas imagens e progresso fica guardada na biblioteca; cenas novas ou alteradas ficam pendentes. Seus dados locais ficam neste navegador. Exporte um backup para não perdê-los. O site e as histórias publicadas no repositório são públicos.</footer></main><div id="toast" role="status"></div>
 <script>
@@ -384,4 +384,80 @@ function openStory(s){if(isTrashed(s.id)){toast('Restaure o projeto na lixeira p
 s.scenes.forEach((x,i)=>{const c=el('article',null,'card'),top=el('div',null,'flex'),title=el('div');title.append(el('span','CENA '+String(i+1).padStart(2,'0'),'tag'),el('h3',x.title),el('p',x.duration||'','muted'));const flag=el('div',null,'current-status');top.append(title,flag);c.dataset.scene=String(i);c.hidden=true;c.append(btn('← Voltar às cenas',()=>selectScene(null,true),'scene-back'),top);const seg=el('div',null,'status-switch');seg.setAttribute('role','group');seg.setAttribute('aria-label','Status da cena '+(i+1));const choices=STATUS;function paint(){const val=state(s,i);Array.from(seg.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(choices[k][0]===val)));c.dataset.state=val;const [,symbol,kind]=choices.find(x=>x[0]===val);flag.className='current-status '+kind;flag.replaceChildren(el('span',symbol,'flag-icon'),el('span',val,'flag-text'))}choices.forEach(([v,symbol,kind])=>{const b=btn('',()=>{(progress[s.id]||={})[i]=v;editLocal(s);persist();paint();updateStoryProgress(s)},'status-option '+kind);b.append(el('span',symbol,'status-symbol'),el('span',v,'status-label'));seg.append(b)});c.append(seg);paint();imageBlock(c,x.image);c.append(btn('+ Anexar imagem da cena',()=>attach(s,'scenes',i)));mountVideoSlot(c,s,i);const b=el('div',null,'bar');b.append(btn('Copiar prompt',()=>copy(x.prompt),'primary full'));c.append(b);const d=el('details');d.append(el('summary','Ver prompt completo'),el('div',x.prompt,'prompt'));c.append(d);root.append(c)});const empty=el('div','Nenhuma cena neste status.','card empty muted');empty.id='scene-empty';root.append(empty);root.append(collapseSection('Capa, roteiro e exportação',extras),collapseSection('Guia de personagens',chars));const filmHost=el('div');root.append(collapseSection('Montar filme',filmHost));mountFilmPanel(s,filmHost);updateStoryProgress(s);if(s.caption){const c=el('div',null,'card');c.append(el('h2','Legenda para publicação'),el('div',s.caption,'prompt'),btn('Copiar legenda',()=>copy(s.caption)));root.append(c)}root.append(btn('Excluir projeto',()=>trashStory(s),'danger full'))}
 $('new').onclick=()=>show('editor');$('cancel').onclick=()=>show('home');$('search').oninput=render;$('refresh').onclick=refresh;$('import').onclick=()=>$('importfile').click();$('importfile').onchange=async()=>{try{const s=normalize(JSON.parse(await $('importfile').files[0].text()));local=local.filter(x=>x.id!==s.id);local.push(s);persist();openStory(s)}catch{toast('Arquivo JSON inválido.')} $('importfile').value=''};
 $('save').onclick=()=>{if(!$('name').value.trim()){toast('Digite o título.');return}const s=normalize({title:$('name').value,style:$('style').value,script:$('script').value,scenes:$('scenes').value.split(/^---\s*$/m).map(x=>x.trim()).filter(Boolean)});local.push(s);persist();['name','script','scenes'].forEach(x=>$(x).value='');openStory(s)};render();refresh();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+
+/* Legendar vídeo pronto: arquivo local, Whisper multilíngue, revisão e exportação. */
+function readyVideoCaptions(){
+ const host=$('ready-captions'), picker=el('input'), audioPicker=el('input'), player=el('video'), view=captionStage(player);
+ const status=el('p','Selecione um vídeo MP4 ou MOV.','muted'), area=el('textarea'), output=el('div',null,'video-box'), actions=el('div',null,'bar');
+ picker.type='file';picker.accept='video/*,.mp4,.mov,.webm';picker.setAttribute('aria-label','Selecionar vídeo pronto');
+ audioPicker.type='file';audioPicker.accept='audio/*,.mp3,.wav,.m4a';audioPicker.hidden=true;
+ player.controls=true;player.playsInline=true;player.preload='metadata';
+ area.placeholder='0.00 --> 2.00 | Era uma vez…';area.setAttribute('aria-label','Legendas com tempos em segundos');
+ let entry=null,url=null,busy=false,worker=null,abortCapture=null,version=0;
+ const generate=btn('Gerar legendas automaticamente',()=>transcribe(false),'primary full');
+ const capture=btn('Extrair áudio durante a reprodução',()=>transcribe(true),'full');capture.hidden=true;
+ const audio=btn('Usar áudio separado',()=>audioPicker.click());audio.hidden=true;
+ const cancel=btn('Cancelar transcrição',()=>{version++;if(worker){worker.terminate();worker=null}if(abortCapture)abortCapture();busy=false;sync();status.textContent='Transcrição cancelada. Você pode tentar novamente.'});cancel.hidden=true;
+ const preview=btn('Aplicar e assistir',()=>{try{const cues=read();view.set(cues);player.currentTime=0;player.play().catch(()=>{});status.textContent='Prévia atualizada.'}catch(e){status.textContent=e.message}});
+ const srt=btn('Baixar SRT',()=>{try{const cues=read();output.replaceChildren();downloadBlob(new Blob([makeSRT([{...entry,cues}])],{type:'text/plain;charset=utf-8'}),entry.name+'.srt',output)}catch(e){status.textContent=e.message}});
+ const exportButton=btn('Exportar vídeo legendado',()=>{try{if(filmBusy)return;const cues=read();if(!cues.length)throw Error('Gere ou escreva as legendas primeiro.');view.set(cues);player.pause();renderFilm({id:entry.name+'-legendado',title:entry.name},[{...entry,cues}],true,host,exportButton,status,output)}catch(e){status.textContent=e.message}},'primary full');
+ const editor=el('details');editor.open=true;editor.append(el('summary','Revisar legendas e sincronização'),el('p','Uma legenda por linha: início --> fim | texto. Tempos em segundos.','muted'),area,preview);
+ actions.append(srt,exportButton);host.append(el('h2','Legendar vídeo pronto'),el('p','Envie um vídeo já editado, gere legendas pelo áudio em português, revise e exporte. Não é necessário criar uma história.','muted'),picker,status,generate,capture,audio,audioPicker,cancel,view.stage,view.label,editor,actions,output);
+ output.hidden=true;
+ const read=()=>{if(!entry)throw Error('Selecione um vídeo primeiro.');return clipCues(parseCues(area.value),entry.duration)};
+ function sync(){picker.disabled=busy||filmBusy;generate.disabled=!entry||busy;capture.disabled=!entry||busy;audio.disabled=!entry||busy;cancel.hidden=!busy;preview.disabled=!entry||busy;srt.disabled=!entry||busy;exportButton.disabled=!entry||busy;area.disabled=busy;view.stage.hidden=!entry;view.label.hidden=!entry;editor.hidden=!entry;actions.hidden=!entry}
+ picker.onchange=async()=>{if(filmBusy||busy)return;const file=picker.files[0];if(!file)return;const seq=++version;entry=null;sync();status.textContent='Abrindo vídeo…';try{const meta=await inspectClip(file);if(seq!==version)return;player.pause();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);player.src=url;entry={blob:file,name:file.name.replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N}_-]+/gu,'-')||'video',...meta};area.value='';view.set([]);capture.hidden=true;audio.hidden=true;output.replaceChildren();output.hidden=false;status.textContent=file.name+' · '+Math.round(meta.duration)+' s. Pronto para gerar legendas.'}catch(e){status.textContent=e.message}finally{sync()}};
+ area.onchange=()=>{try{view.set(read())}catch(e){status.textContent=e.message}};
+ audioPicker.onchange=()=>{const file=audioPicker.files[0];if(file)transcribe(false,file);audioPicker.value=''};
+ async function decode(file){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Navegador sem suporte a áudio.');
+  const ctx=new AC();try{const decoded=await ctx.decodeAudioData(await file.arrayBuffer());const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;const off=new Offline(1,Math.ceil(decoded.duration*16000),16000);const source=off.createBufferSource();source.buffer=decoded;source.connect(off.destination);source.start();return (await off.startRendering()).getChannelData(0)}finally{ctx.close().catch(()=>{})}
+ }
+ // Fallback para contêineres MOV/MP4 que o decodificador de áudio não abre.
+ async function capturePCM(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Áudio indisponível.');
+  const ctx=new AC(),v=document.createElement('video');v.playsInline=true;v.preload='auto';v.style.cssText='position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none';document.body.append(v);
+  let source,node,gain,u,timer,fail;const blocks=[];
+  try{u=URL.createObjectURL(entry.blob);v.src=u;source=ctx.createMediaElementSource(v);node=ctx.createScriptProcessor(4096,1,1);gain=ctx.createGain();gain.gain.value=0;source.connect(node);node.connect(gain);gain.connect(ctx.destination);
+   node.onaudioprocess=e=>{if(!v.paused&&!v.ended)blocks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+   const done=new Promise((resolve,reject)=>{fail=reject;abortCapture=()=>reject(Error('Cancelado'));v.onended=resolve;v.onerror=()=>reject(Error('Não foi possível reproduzir o áudio.'));timer=setTimeout(()=>reject(Error('A extração demorou demais.')),Math.max(30000,(entry.duration+20)*1000))});done.catch(()=>{});
+   await Promise.all([ctx.resume(),v.play()]);await done;
+   const count=blocks.reduce((n,b)=>n+b.length,0);if(!count)throw Error('Nenhum áudio capturado.');
+   const raw=new Float32Array(count);let pos=0;for(const b of blocks){raw.set(b,pos);pos+=b.length}
+   const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext,off=new Offline(1,Math.ceil(raw.length*16000/ctx.sampleRate),16000);const buf=off.createBuffer(1,raw.length,ctx.sampleRate);buf.copyToChannel(raw,0);const src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();return (await off.startRendering()).getChannelData(0);
+  }finally{clearTimeout(timer);abortCapture=null;v.pause();if(node)node.disconnect();if(source)source.disconnect();if(gain)gain.disconnect();v.removeAttribute('src');v.load();v.remove();if(u)URL.revokeObjectURL(u);ctx.close().catch(()=>{})}
+ }
+ async function transcribe(realtime,other){
+  if(!entry||busy||filmBusy)return;const seq=++version;busy=true;sync();player.pause();status.textContent=realtime?'Extraindo o áudio. Mantenha esta página aberta.':'Extraindo áudio do arquivo…';
+  try{
+   let pcm;try{pcm=realtime?await capturePCM():await decode(other||entry.blob)}catch(e){if(seq!==version)return;capture.hidden=false;audio.hidden=false;throw Error('Não foi possível extrair o áudio diretamente. Use “Extrair áudio durante a reprodução” ou selecione um áudio separado.')}
+   if(seq!==version)return;if(!pcm.length)throw Error('Áudio vazio.');
+   if(other&&Math.abs(pcm.length/16000-entry.duration)>2)throw Error('O áudio separado precisa ter a mesma duração do vídeo para sincronizar corretamente.');
+   let peak=0;for(let i=0;i<pcm.length;i+=8)peak=Math.max(peak,Math.abs(pcm[i]));if(peak<.0001)throw Error('Nenhum áudio audível detectado.');
+   status.textContent='Carregando o reconhecimento de voz. Na primeira vez o modelo precisa ser baixado.';
+   const workerCode=String.raw`
+self.onmessage=async({data})=>{
+ try{
+  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2');
+  env.allowLocalModels=false;env.useBrowserCache=true;env.backends.onnx.wasm.numThreads=1;
+  const transcriber=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{device:'wasm',dtype:'q8',progress_callback:p=>{if(p.status==='progress')self.postMessage({type:'progress',percent:Math.round(p.progress||0)});}});
+  self.postMessage({type:'status',text:'Reconhecendo falas em português…'});
+  const result=await transcriber(data,{language:'portuguese',task:'transcribe',return_timestamps:true,chunk_length_s:25,stride_length_s:4});
+  self.postMessage({type:'done',chunks:result.chunks||[],text:result.text||''});
+ }catch(e){self.postMessage({type:'error',text:e.message||String(e)})}
+};
+`;
+   const workerURL=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}));try{worker=new Worker(workerURL,{type:'module'})}finally{URL.revokeObjectURL(workerURL)}
+   const result=await new Promise((resolve,reject)=>{worker.onmessage=({data:d})=>{if(seq!==version)return;if(d.type==='progress')status.textContent='Baixando modelo de voz · '+d.percent+'% do arquivo atual';else if(d.type==='status')status.textContent=d.text;else if(d.type==='done')resolve(d);else if(d.type==='error')reject(Error(d.text))};worker.onerror=e=>reject(Error(e.message||'Falha no reconhecimento de voz.'));worker.postMessage(pcm,[pcm.buffer])});
+   if(seq!==version)return;
+   const cues=[];for(const chunk of result.chunks){const text=String(chunk.text||'').trim().replace(/\s+/g,' ');const a=Math.max(cues.at(-1)?.b||0,Number(chunk.timestamp?.[0]??0)),b=Math.min(entry.duration,Number(chunk.timestamp?.[1]??entry.duration));if(text&&Number.isFinite(a)&&Number.isFinite(b)&&b>a)cues.push({a,b,text})}
+   if(!cues.length)throw Error('Nenhuma fala com tempo foi reconhecida. Tente um áudio mais claro ou adicione legendas manualmente.');
+   const lines=oneLineCues(cues);area.value=formatCues(lines);view.set(lines);status.textContent=lines.length+' legendas geradas. Confira os nomes e a sincronização antes de exportar.';
+  }catch(e){if(seq===version)status.textContent=e.message||'Não foi possível transcrever. Tente novamente.'}
+  finally{if(seq===version){worker?.terminate();worker=null;busy=false;sync()}}
+ }
+ sync();
+}
+readyVideoCaptions();
+
 </script></body></html>
