@@ -111,6 +111,7 @@ body:has(#story:not(.hidden)) main{padding-top:8px}
 .caption-guide input{width:18px;height:18px}
 .caption-lines{white-space:pre-wrap;font-size:13px;line-height:1.6;background:#f2f2f7;padding:9px;border-radius:10px;overflow-wrap:anywhere}
 .trash-row{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.trash-row span{min-width:0;overflow-wrap:anywhere}.project-actions{display:flex;gap:8px;align-items:center;margin-top:8px}.project-actions .primary{flex:1}.project-actions .danger{flex:none}.project-actions button{font-size:14px}
+#ready-captions [hidden]{display:none!important}
 </style></head><body><header><div><small>Ateliê de animação</small><h1>Histórias Vivas</h1><p class="muted">Studio de produção</p></div></header><main>
 <section id="home"><div class="flex"><h2>Minhas histórias</h2><button class="primary" id="new">+ Nova</button></div><div class="bar"><input id="search" placeholder="Buscar história…" aria-label="Buscar história"><button id="refresh">↻ Atualizar</button><button id="import">Importar JSON</button><input type="file" id="importfile" accept=".json,application/json" hidden></div><p class="muted" id="sync">Carregando biblioteca…</p><div id="ready-captions" class="card film-panel"></div><div id="library"></div><div id="trash-host"></div></section>
 <section id="editor" class="hidden"><button id="cancel">← Biblioteca</button><div class="card"><h2>Nova história</h2><label for="name">Título</label><input id="name" placeholder="Nome da história"><label for="style">Estilo</label><select id="style"><option>Paper Style Pavo</option><option>Pavo 2D</option><option>Pavo 3D</option><option>Claude Paper Style</option></select><label for="script">Roteiro (opcional)</label><textarea id="script"></textarea><label for="scenes">Prompts das cenas</label><p class="muted">Separe as cenas por uma linha contendo apenas ---</p><textarea id="scenes" placeholder="Prompt da cena 1&#10;---&#10;Prompt da cena 2"></textarea><div class="bar"><button class="primary" id="save">Salvar história</button></div></div></section>
@@ -393,11 +394,11 @@ function readyVideoCaptions(){
  audioPicker.type='file';audioPicker.accept='audio/*,.mp3,.wav,.m4a';audioPicker.hidden=true;
  player.controls=true;player.playsInline=true;player.preload='metadata';
  area.placeholder='0.00 --> 2.00 | Era uma vez…';area.setAttribute('aria-label','Legendas com tempos em segundos');
- let entry=null,url=null,busy=false,worker=null,abortCapture=null,version=0;
+ let entry=null,url=null,busy=false,worker=null,abortCapture=null,abortWorker=null,version=0;
  const generate=btn('Gerar legendas automaticamente',()=>transcribe(false),'primary full');
  const capture=btn('Extrair áudio durante a reprodução',()=>transcribe(true),'full');capture.hidden=true;
  const audio=btn('Usar áudio separado',()=>audioPicker.click());audio.hidden=true;
- const cancel=btn('Cancelar transcrição',()=>{version++;if(worker){worker.terminate();worker=null}if(abortCapture)abortCapture();busy=false;sync();status.textContent='Transcrição cancelada. Você pode tentar novamente.'});cancel.hidden=true;
+ const cancel=btn('Cancelar transcrição',()=>{version++;if(abortWorker){abortWorker();abortWorker=null}if(worker){worker.terminate();worker=null}if(abortCapture)abortCapture();busy=false;sync();status.textContent='Transcrição cancelada. Você pode tentar novamente.'});cancel.hidden=true;
  const preview=btn('Aplicar e assistir',()=>{try{const cues=read();view.set(cues);player.currentTime=0;player.play().catch(()=>{});status.textContent='Prévia atualizada.'}catch(e){status.textContent=e.message}});
  const srt=btn('Baixar SRT',()=>{try{const cues=read();output.replaceChildren();downloadBlob(new Blob([makeSRT([{...entry,cues}])],{type:'text/plain;charset=utf-8'}),entry.name+'.srt',output)}catch(e){status.textContent=e.message}});
  const exportButton=btn('Exportar vídeo legendado',()=>{try{if(filmBusy)return;const cues=read();if(!cues.length)throw Error('Gere ou escreva as legendas primeiro.');view.set(cues);player.pause();renderFilm({id:entry.name+'-legendado',title:entry.name},[{...entry,cues}],true,host,exportButton,status,output)}catch(e){status.textContent=e.message}},'primary full');
@@ -417,10 +418,10 @@ function readyVideoCaptions(){
  async function capturePCM(){
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Áudio indisponível.');
   const ctx=new AC(),v=document.createElement('video');v.playsInline=true;v.preload='auto';v.style.cssText='position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none';document.body.append(v);
-  let source,node,gain,u,timer,fail;const blocks=[];
+  let source,node,gain,u,timer;const blocks=[];
   try{u=URL.createObjectURL(entry.blob);v.src=u;source=ctx.createMediaElementSource(v);node=ctx.createScriptProcessor(4096,1,1);gain=ctx.createGain();gain.gain.value=0;source.connect(node);node.connect(gain);gain.connect(ctx.destination);
    node.onaudioprocess=e=>{if(!v.paused&&!v.ended)blocks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
-   const done=new Promise((resolve,reject)=>{fail=reject;abortCapture=()=>reject(Error('Cancelado'));v.onended=resolve;v.onerror=()=>reject(Error('Não foi possível reproduzir o áudio.'));timer=setTimeout(()=>reject(Error('A extração demorou demais.')),Math.max(30000,(entry.duration+20)*1000))});done.catch(()=>{});
+   const done=new Promise((resolve,reject)=>{abortCapture=()=>reject(Error('Cancelado'));v.onended=resolve;v.onerror=()=>reject(Error('Não foi possível reproduzir o áudio.'));timer=setTimeout(()=>reject(Error('A extração demorou demais.')),Math.max(30000,(entry.duration+20)*1000))});done.catch(()=>{});
    await Promise.all([ctx.resume(),v.play()]);await done;
    const count=blocks.reduce((n,b)=>n+b.length,0);if(!count)throw Error('Nenhum áudio capturado.');
    const raw=new Float32Array(count);let pos=0;for(const b of blocks){raw.set(b,pos);pos+=b.length}
@@ -438,7 +439,7 @@ function readyVideoCaptions(){
    const workerCode=String.raw`
 self.onmessage=async({data})=>{
  try{
-  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2');
+  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
   env.allowLocalModels=false;env.useBrowserCache=true;env.backends.onnx.wasm.numThreads=1;
   const transcriber=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{device:'wasm',dtype:'q8',progress_callback:p=>{if(p.status==='progress')self.postMessage({type:'progress',percent:Math.round(p.progress||0)});}});
   self.postMessage({type:'status',text:'Reconhecendo falas em português…'});
@@ -448,13 +449,13 @@ self.onmessage=async({data})=>{
 };
 `;
    const workerURL=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}));try{worker=new Worker(workerURL,{type:'module'})}finally{URL.revokeObjectURL(workerURL)}
-   const result=await new Promise((resolve,reject)=>{worker.onmessage=({data:d})=>{if(seq!==version)return;if(d.type==='progress')status.textContent='Baixando modelo de voz · '+d.percent+'% do arquivo atual';else if(d.type==='status')status.textContent=d.text;else if(d.type==='done')resolve(d);else if(d.type==='error')reject(Error(d.text))};worker.onerror=e=>reject(Error(e.message||'Falha no reconhecimento de voz.'));worker.postMessage(pcm,[pcm.buffer])});
+   const result=await new Promise((resolve,reject)=>{abortWorker=()=>reject(Error('Cancelado'));worker.onmessage=({data:d})=>{if(seq!==version)return;if(d.type==='progress')status.textContent='Baixando modelo de voz · '+d.percent+'% do arquivo atual';else if(d.type==='status')status.textContent=d.text;else if(d.type==='done')resolve(d);else if(d.type==='error')reject(Error(d.text))};worker.onerror=e=>reject(Error(e.message||'Falha no reconhecimento de voz.'));worker.postMessage(pcm,[pcm.buffer])});
    if(seq!==version)return;
    const cues=[];for(const chunk of result.chunks){const text=String(chunk.text||'').trim().replace(/\s+/g,' ');const a=Math.max(cues.at(-1)?.b||0,Number(chunk.timestamp?.[0]??0)),b=Math.min(entry.duration,Number(chunk.timestamp?.[1]??entry.duration));if(text&&Number.isFinite(a)&&Number.isFinite(b)&&b>a)cues.push({a,b,text})}
    if(!cues.length)throw Error('Nenhuma fala com tempo foi reconhecida. Tente um áudio mais claro ou adicione legendas manualmente.');
    const lines=oneLineCues(cues);area.value=formatCues(lines);view.set(lines);status.textContent=lines.length+' legendas geradas. Confira os nomes e a sincronização antes de exportar.';
   }catch(e){if(seq===version)status.textContent=e.message||'Não foi possível transcrever. Tente novamente.'}
-  finally{if(seq===version){worker?.terminate();worker=null;busy=false;sync()}}
+  finally{if(seq===version){worker?.terminate();worker=null;abortWorker=null;busy=false;sync()}}
  }
  sync();
 }
