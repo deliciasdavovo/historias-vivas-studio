@@ -1,0 +1,92 @@
+{
+  "id": "pigmaleao-e-galateia",
+  "title": "Pigmaleão e Galateia",
+  "style": "Paper Style Pavo",
+  "script": "NARRADOR: Ele esculpiu a mulher por quem se apaixonou. Pigmaleão era um escultor da ilha de Chipre.\nNARRADOR: Havia desistido de se casar. Nenhuma mulher correspondia ao seu ideal. Então, decidiu esculpir uma.\nNARRADOR: Trabalhou o marfim até criar uma figura tão perfeita que parecia respirar. E começou a tratá-la como se estivesse viva.\nNARRADOR: Comprava joias, escolhia vestidos e até conversava com ela. Ela, naturalmente, nunca respondia.\nNARRADOR: Até que, durante uma festa em homenagem a Afrodite, a deusa do amor, Pigmaleão fez um pedido.\nPIGMALEÃO: Que minha esposa seja... como a mulher que esculpi.\nNARRADOR: Afrodite compreendeu o que ele não teve coragem de pedir.\nNARRADOR: De volta ao ateliê, Pigmaleão beijou sua criação. Os lábios estavam quentes.\nNARRADOR: Tocou seu braço. O marfim cedeu sob seus dedos. E, pela primeira vez, ela abriu os olhos.\nNARRADOR: Afrodite havia dado vida à sua obra. Pigmaleão finalmente se casou.\nNARRADOR: Curiosamente, com a única mulher que jamais havia podido contradizê-lo.",
+  "cover": "https://raw.githubusercontent.com/deliciasdavovo/historias-vivas-studio/main/assets/pigmaleao/elenco.jpg",
+  "characters": [
+    {
+      "name": "K01 — Pigmaleão",
+      "description": "Escultor adulto magro e curvado, nariz aquilino, barba castanha assimétrica, cabelo escuro com entradas, túnica terracota, avental ocre.",
+      "image": "https://raw.githubusercontent.com/deliciasdavovo/historias-vivas-studio/main/assets/pigmaleao/elenco.jpg"
+    },
+    {
+      "name": "K02-A — Galateia de marfim",
+      "description": "Figura alongada e imóvel, rosto oval, cabelo ondulado em massas amplas, túnica longa e pedestal; inteiramente marfim.",
+      "image": "https://raw.githubusercontent.com/deliciasdavovo/historias-vivas-studio/main/assets/pigmaleao/elenco.jpg"
+    },
+    {
+      "name": "K02-B — Galateia viva",
+      "description": "Mesmas feições e proporções de K02-A, pele quente, cabelo castanho-dourado, túnica creme; postura espontânea.",
+      "image": "https://raw.githubusercontent.com/deliciasdavovo/historias-vivas-studio/main/assets/pigmaleao/elenco.jpg"
+    },
+    {
+      "name": "K03 — Afrodite",
+      "description": "Majestosa, silhueta ampla, cabelos acobreados volumosos, roupa vinho e rosa queimado, broche dourado.",
+      "image": "https://raw.githubusercontent.com/deliciasdavovo/historias-vivas-studio/main/assets/pigmaleao/elenco.jpg"
+    }
+  ],
+  "scenes": [
+    {
+      "title": "O amor impossível",
+      "duration": "6",
+      "prompt": "PIGMALEÃO — CENA 01 — O AMOR IMPOSSÍVEL\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 6 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K02-A. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Ateliê de Chipre, janelas, ferramentas, cortinas de linho.\nAÇÃO E FOTOGRAFIA: 0–2s: Pigmaleão beija a estátua. 2–4s: travelling revela o pedestal. 4–6s: plano geral da cidade, escultor caminhando.\nFALAS E NARRAÇÃO: NARRADOR: Ele esculpiu a mulher por quem se apaixonou. Pigmaleão era um escultor da ilha de Chipre.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Pigmaleão caminha sozinho.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "A decisão",
+      "duration": "6",
+      "prompt": "PIGMALEÃO — CENA 02 — A DECISÃO\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 6 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01 e figurantes adultos. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Praça mediterrânea e entrada do ateliê.\nAÇÃO E FOTOGRAFIA: 0–2s: atravessa a praça diante dos casais. 2–4s: entra e fecha as portas. 4–6s: coloca marfim na bancada e ergue cinzel.\nFALAS E NARRAÇÃO: NARRADOR: Havia desistido de se casar. Nenhuma mulher correspondia ao seu ideal. Então, decidiu esculpir uma.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Cinzel prestes a tocar o marfim.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "A criação",
+      "duration": "7",
+      "prompt": "PIGMALEÃO — CENA 03 — A CRIAÇÃO\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 7 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K02-A. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Ateliê, luz solar e ferramentas.\nAÇÃO E FOTOGRAFIA: 0–2s: cinzel retira lascas. 2–4s: elipses mostram a figura surgindo e o dia passando. 4–7s: plano geral revela a estátua; ele larga as ferramentas, fascinado.\nFALAS E NARRAÇÃO: NARRADOR: Trabalhou o marfim até criar uma figura tão perfeita que parecia respirar. E começou a tratá-la como se estivesse viva.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Estátua imóvel em luz âmbar.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "Uma companhia silenciosa",
+      "duration": "7",
+      "prompt": "PIGMALEÃO — CENA 04 — UMA COMPANHIA SILENCIOSA\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 7 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K02-A. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Ateliê com flores, tecidos, joias e lamparinas.\nAÇÃO E FOTOGRAFIA: 0–2s: coloca colar em Galateia. 2–4s: ajeita tecido nos ombros. 4–7s: gesticula sentado diante dela, aguarda reação e suspira.\nFALAS E NARRAÇÃO: NARRADOR: Comprava joias, escolhia vestidos e até conversava com ela. Ela, naturalmente, nunca respondia.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Silêncio constrangedor, estátua imóvel.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "A festa de Afrodite",
+      "duration": "7",
+      "prompt": "PIGMALEÃO — CENA 05 — A FESTA DE AFRODITE\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 7 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01 e figurantes adultos. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Santuário de Chipre, escadas, flores, colunas e oferendas, luz dourada.\nAÇÃO E FOTOGRAFIA: 0–2s: plano geral da festa. 2–4s: acompanha Pigmaleão com oferenda. 4–7s: deposita oferenda no altar e hesita.\nFALAS E NARRAÇÃO: NARRADOR: Até que, durante uma festa em homenagem a Afrodite, a deusa do amor, Pigmaleão fez um pedido.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Pigmaleão diante do altar.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "O verdadeiro desejo",
+      "duration": "7",
+      "prompt": "PIGMALEÃO — CENA 06 — O VERDADEIRO DESEJO\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 7 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K03. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Templo, altar com chamas douradas; plano divino separado.\nAÇÃO E FOTOGRAFIA: 0–3,5s: Pigmaleão baixa os olhos e pede. 3,5–5s: chamas se elevam. 5–7s: Afrodite inclina a cabeça, cúmplice.\nFALAS E NARRAÇÃO: PIGMALEÃO: Que minha esposa seja... como a mulher que esculpi.\nNARRADOR: Afrodite compreendeu o que ele não teve coragem de pedir.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Olhar cúmplice de Afrodite.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "O beijo",
+      "duration": "6",
+      "prompt": "PIGMALEÃO — CENA 07 — O BEIJO\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 6 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K02-A. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Mesmo ateliê à noite, lamparina e janela azul.\nAÇÃO E FOTOGRAFIA: 0–2s: retorna e aproxima-se. 2–4s: toca o rosto e beija a estátua. 4–6s: afasta-se, incrédulo.\nFALAS E NARRAÇÃO: NARRADOR: De volta ao ateliê, Pigmaleão beijou sua criação. Os lábios estavam quentes.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Pigmaleão observa os lábios imóveis.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "O marfim ganha vida",
+      "duration": "7",
+      "prompt": "PIGMALEÃO — CENA 08 — O MARFIM GANHA VIDA\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 7 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K02-A transformando-se em K02-B. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Mesmo ateliê, luz quente e exterior azul.\nAÇÃO E FOTOGRAFIA: 0–2s: toca o braço, marfim cede. 2–4s: substituição gradual das massas marfim por tons de pele e cabelo. 4–5,5s: dedos flexionam e primeira respiração. 5,5–7s: abre os olhos.\nFALAS E NARRAÇÃO: NARRADOR: Tocou seu braço. O marfim cedeu sob seus dedos. E, pela primeira vez, ela abriu os olhos.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Galateia viva olha Pigmaleão. Uma única figura durante a transformação.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "O milagre",
+      "duration": "6",
+      "prompt": "PIGMALEÃO — CENA 09 — O MILAGRE\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 6 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K02-B, K03. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Ateliê âmbar e jardim mediterrâneo de casamento.\nAÇÃO E FOTOGRAFIA: 0–2s: Galateia contempla as mãos. 2–4s: desce do pedestal com ajuda. 4–6s: match cut das mãos unidas na cerimônia, com Afrodite.\nFALAS E NARRAÇÃO: NARRADOR: Afrodite havia dado vida à sua obra. Pigmaleão finalmente se casou.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Casal de mãos dadas no jardim.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    },
+    {
+      "title": "Uma pequena ironia",
+      "duration": "7",
+      "prompt": "PIGMALEÃO — CENA 10 — UMA PEQUENA IRONIA\nOBRIGATORIAMENTE, FALAS E NARRAÇÃO EM PORTUGUÊS DO BRASIL.\nCrie um vídeo de 7 segundos, vertical 9:16, com voz audível.\nESTILO: cinema artesanal de recortes físicos planos de papel, stop motion articulado, cartolina fina pigmentada fosca, massas de cor, bordas de tesoura, fibras discretas, sombras rasas e silhuetas expressivas. Multiplano cinematográfico. Sem escultura 3D, feltro, plástico, guache ou vetor liso. Preserve o guia anexado.\nPERSONAGENS: K01, K02-B. Preserve rigorosamente a prancha aprovada; formas amplas, poucas sobreposições, sem rebites.\nCENÁRIO: Pátio da residência, mesa com frutas, flores e luz solar.\nAÇÃO E FOTOGRAFIA: 0–2s: casal à mesa. 2–4s: Galateia muda o vaso de lugar por vontade própria. 4–7s: Pigmaleão ergue uma sobrancelha; câmera se afasta.\nFALAS E NARRAÇÃO: NARRADOR: Curiosamente, com a única mulher que jamais havia podido contradizê-lo.\nVOZ: HV-N01, narrador invisível masculino maduro, grave, aveludado, levemente rouco, caloroso; Pigmaleão voz adulta hesitante, quando fala.\nSOM: efeitos motivados e ambiência discreta abaixo das vozes.\nQUADRO FINAL: Galateia age com independência; Pigmaleão percebe sua vontade própria.\nUma instância por personagem. Somente falante visível articula. Sem legendas ou textos.",
+      "image": ""
+    }
+  ],
+  "caption": "Pigmaleão e Galateia — adaptação de Metamorfoses, livro X, de Ovídio. A ironia final é dramatização autoral. #HistoriasVivas #MitologiaGrega #Pigmaleao"
+}
